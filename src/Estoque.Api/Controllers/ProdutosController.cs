@@ -11,9 +11,10 @@ namespace Estoque.Api.Controllers;
 public class ProdutosController(EstoqueContext banco) : ControllerBase
 {
     [HttpGet]
-    public async Task<List<ProdutoSaida>> Listar() =>
+    public async Task<List<ProdutoSaida>> Listar([FromQuery] Paginacao paginacao) =>
         await banco.Produtos
-            .OrderBy(p => p.Nome)
+            .OrderBy(p => p.Nome).ThenBy(p => p.Id)
+            .Paginar(paginacao)
             .Select(p => new ProdutoSaida(p.Id, p.Nome, p.Sku, p.Saldo, p.EstoqueMinimo, p.FornecedorId))
             .ToListAsync();
 

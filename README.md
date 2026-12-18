@@ -2,7 +2,12 @@
 
 API REST de controle de estoque: produtos, fornecedores, entradas, saídas e alerta de estoque mínimo.
 
-**Em construção.** Prontos os cadastros e as movimentações; faltam os relatórios e a paginação.
+**Em construção.** Funcionalidades prontas; faltam a revisão final e a release.
+
+- `GET /api/relatorios/estoque-baixo`: produtos abaixo do mínimo, com o fornecedor.
+- `GET /api/relatorios/movimentacoes`: total de entradas e saídas por produto.
+- As listagens aceitam `?pagina=1&tamanho=20` (máximo 100).
+- Em desenvolvimento, o SQL gerado pelo EF Core aparece no console.
 
 `GET` e `POST` em `/api/produtos/{id}/movimentacoes` consultam o histórico e registram `Entrada` ou `Saida`. Saída maior que o saldo retorna 409, mesmo com várias requisições ao mesmo tempo.
 
