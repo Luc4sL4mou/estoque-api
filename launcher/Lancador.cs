@@ -1,4 +1,4 @@
-// Sobe o banco, inicia a API e abre o Swagger. Fechar a janela encerra a API.
+// Sobe o banco, inicia a API e abre a interface. Fechar a janela encerra a API.
 using System;
 using System.ComponentModel;
 using System.Diagnostics;
@@ -9,7 +9,7 @@ using System.Threading;
 class Lancador
 {
     const int Porta = 5044; // a mesma do perfil "http" em launchSettings.json
-    static readonly string Url = "http://localhost:" + Porta + "/swagger";
+    static readonly string Url = "http://localhost:" + Porta + "/";
 
     static int Main()
     {

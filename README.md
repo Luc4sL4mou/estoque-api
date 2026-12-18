@@ -2,7 +2,11 @@
 
 API REST de controle de estoque: produtos, fornecedores, entradas, saídas e alerta de estoque mínimo.
 
-**Em construção.** Funcionalidades prontas; faltam a revisão final e a release.
+**Em construção.** Funcionalidades prontas; falta a release.
+
+![Painel do estoque com indicadores, produtos e gráfico de entradas e saídas](docs/img/painel.png)
+
+A interface fica em http://localhost:5044/ e o Swagger em `/swagger`. É HTML, CSS e JavaScript puros, sem etapa de build, com tema claro e escuro. Com o banco vazio, o botão **Carregar dados de exemplo** preenche a tela.
 
 - `GET /api/relatorios/estoque-baixo`: produtos abaixo do mínimo, com o fornecedor.
 - `GET /api/relatorios/movimentacoes`: total de entradas e saídas por produto.

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:">
+  <title>Estoque</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M5 18h9v9H5zM18 18h9v9h-9zM11.5 6h9v9h-9z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="app.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo">
+    <span class="marca"><i aria-hidden="true"></i>Estoque</span>
+    <nav aria-label="Ações">
+      <a class="botao fantasma" href="swagger">API</a>
+      <button class="botao fantasma" id="tema" type="button">Tema</button>
+      <button class="botao fantasma" id="novo-fornecedor" type="button">Novo fornecedor</button>
+      <button class="botao" id="novo-produto" type="button">Novo produto</button>
+    </nav>
+  </header>
+
+  <main id="conteudo">
+    <section class="capa">
+      <h1>Seu estoque,<br><em>claro de relance.</em></h1>
+      <p>Entradas, saídas e o que precisa ser reposto, em uma tela.</p>
+      <dl class="numeros">
+        <div><dt>Produtos</dt><dd id="n-produtos">–</dd></div>
+        <div><dt>Unidades guardadas</dt><dd id="n-unidades">–</dd></div>
+        <div><dt>Para repor</dt><dd id="n-baixo">–</dd></div>
+        <div><dt>Fornecedores</dt><dd id="n-fornecedores">–</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-produtos">
+      <div class="titulo">
+        <h2 id="t-produtos">Produtos</h2>
+        <div class="filtros">
+          <label>Buscar <input type="search" id="busca" placeholder="Nome ou SKU"></label>
+          <label class="marcar"><input type="checkbox" id="so-baixo"> Só o que repor</label>
+        </div>
+      </div>
+      <ul class="cartoes" id="produtos"></ul>
+      <div class="vazio" id="vazio" hidden>
+        <p>Nenhum produto cadastrado ainda.</p>
+        <button class="botao" id="exemplo" type="button">Carregar dados de exemplo</button>
+      </div>
+      <p class="vazio" id="sem-resultado" hidden>Nenhum produto corresponde ao filtro.</p>
+    </section>
+
+    <section aria-labelledby="t-movimento">
+      <div class="titulo">
+        <h2 id="t-movimento">O que mais se move</h2>
+        <p class="legenda"><span class="entrada">Entradas</span><span class="saida">Saídas</span></p>
+      </div>
+      <div class="painel" id="grafico"></div>
+    </section>
+
+    <section aria-labelledby="t-fornecedores">
+      <div class="titulo"><h2 id="t-fornecedores">Fornecedores</h2></div>
+      <ul class="painel linhas" id="fornecedores"></ul>
+    </section>
+  </main>
+
+  <dialog id="janela" aria-labelledby="janela-titulo">
+    <form id="formulario">
+      <h2 id="janela-titulo"></h2>
+      <div id="campos"></div>
+      <p class="erro" id="erro" role="alert"></p>
+      <menu>
+        <button class="botao fantasma" type="button" id="fechar">Fechar</button>
+        <button class="botao" id="enviar">Salvar</button>
+      </menu>
+    </form>
+  </dialog>
+
+  <p class="aviso" id="aviso" role="status"></p>
+</body>
+</html>
