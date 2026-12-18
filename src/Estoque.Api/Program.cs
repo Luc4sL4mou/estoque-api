@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
+builder.Services.AddScoped<Estoque.Api.Servicos.ServicoDeEstoque>();
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<Estoque.Api.Erros.ConflitoHandler>();
 builder.Services.AddOpenApi();

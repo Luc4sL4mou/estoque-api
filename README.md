@@ -2,7 +2,9 @@
 
 API REST de controle de estoque: produtos, fornecedores, entradas, saídas e alerta de estoque mínimo.
 
-**Em construção.** Prontos os cadastros de produtos e fornecedores; faltam as movimentações e os relatórios.
+**Em construção.** Prontos os cadastros e as movimentações; faltam os relatórios e a paginação.
+
+`GET` e `POST` em `/api/produtos/{id}/movimentacoes` consultam o histórico e registram `Entrada` ou `Saida`. Saída maior que o saldo retorna 409, mesmo com várias requisições ao mesmo tempo.
 
 ## Endpoints
 

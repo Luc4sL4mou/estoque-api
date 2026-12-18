@@ -1,5 +1,6 @@
 namespace Estoque.Api.Dominio;
 
+[System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TipoMovimentacao>))]
 public enum TipoMovimentacao
 {
     Entrada = 1,
