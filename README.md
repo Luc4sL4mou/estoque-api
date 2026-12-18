@@ -2,7 +2,19 @@
 
 API REST de controle de estoque: produtos, fornecedores, entradas, saídas e alerta de estoque mínimo.
 
-**Em construção.** Por enquanto existe a base do projeto.
+**Em construção.** Prontos os cadastros de produtos e fornecedores; faltam as movimentações e os relatórios.
+
+## Endpoints
+
+| Método | Rota | Faz |
+|---|---|---|
+| GET | `/api/fornecedores`, `/api/produtos` | lista |
+| GET | `.../{id}` | consulta um |
+| POST | `/api/fornecedores`, `/api/produtos` | cria (201) |
+| PUT | `.../{id}` | atualiza (204) |
+| DELETE | `.../{id}` | exclui (204) |
+
+Erros seguem o formato `ProblemDetails`: 400 (dados inválidos), 404 (não existe) e 409 (valor repetido ou registro em uso). O saldo não é editável pelo cadastro.
 
 ## Requisitos
 
