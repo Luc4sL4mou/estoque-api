@@ -11,13 +11,14 @@ namespace Estoque.Api.Controllers;
 public class MovimentacoesController(EstoqueContext banco, ServicoDeEstoque estoque) : ControllerBase
 {
     [HttpGet]
-    public async Task<ActionResult<List<MovimentacaoSaida>>> Listar(int produtoId)
+    public async Task<ActionResult<List<MovimentacaoSaida>>> Listar(int produtoId, [FromQuery] Paginacao paginacao)
     {
         if (!await banco.Produtos.AnyAsync(p => p.Id == produtoId)) return NotFound();
 
         return await banco.Movimentacoes
             .Where(m => m.ProdutoId == produtoId)
             .OrderByDescending(m => m.Id)
+            .Paginar(paginacao)
             .Select(m => new MovimentacaoSaida(m.Id, m.ProdutoId, m.Tipo, m.Quantidade, m.CriadaEmUtc))
             .ToListAsync();
     }
