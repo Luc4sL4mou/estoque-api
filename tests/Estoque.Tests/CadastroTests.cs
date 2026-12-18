@@ -94,6 +94,29 @@ public class CadastroTests(ApiComBanco api) : IClassFixture<ApiComBanco>
         Assert.Equal(HttpStatusCode.Conflict, exclusao.StatusCode);
     }
 
+    [Fact]
+    public async Task Atualizar_e_excluir_alteram_o_que_e_consultado()
+    {
+        var fornecedor = await CriarFornecedor("77777777000177");
+        var criado = await _cliente.PostAsJsonAsync("/api/produtos", new ProdutoEntrada("Prego", "PRE-1", 1, fornecedor));
+        var rotaProduto = criado.Headers.Location!;
+        var rotaFornecedor = $"/api/fornecedores/{fornecedor}";
+
+        var produtoAtualizado = await _cliente.PutAsJsonAsync(rotaProduto, new ProdutoEntrada("Prego 2", "PRE-2", 3, fornecedor));
+        var fornecedorAtualizado = await _cliente.PutAsJsonAsync(rotaFornecedor, new FornecedorEntrada("Novo nome", "77777777000177"));
+
+        Assert.Equal(HttpStatusCode.NoContent, produtoAtualizado.StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, fornecedorAtualizado.StatusCode);
+        var produto = await _cliente.GetFromJsonAsync<ProdutoSaida>(rotaProduto);
+        Assert.Equal(("Prego 2", "PRE-2", 3), (produto!.Nome, produto.Sku, produto.EstoqueMinimo));
+        var lista = await _cliente.GetFromJsonAsync<List<FornecedorSaida>>("/api/fornecedores?tamanho=100");
+        Assert.Contains(lista!, f => f.Id == fornecedor && f.Nome == "Novo nome");
+
+        Assert.Equal(HttpStatusCode.NoContent, (await _cliente.DeleteAsync(rotaProduto)).StatusCode);
+        Assert.Equal(HttpStatusCode.NoContent, (await _cliente.DeleteAsync(rotaFornecedor)).StatusCode);
+        Assert.Equal(HttpStatusCode.NotFound, (await _cliente.GetAsync(rotaProduto)).StatusCode);
+    }
+
     private async Task<int> CriarFornecedor(string cnpj)
     {
         var resposta = await _cliente.PostAsJsonAsync("/api/fornecedores", new FornecedorEntrada("Ferragens", cnpj));
