@@ -1,6 +1,6 @@
 # Plano de qualidade: estoque-api
 
-API sem interface própria: os testes são xUnit (unitários) e `WebApplicationFactory` (integração). Cypress não se aplica.
+API com uma interface web simples em `wwwroot`. Os testes automáticos são de integração (xUnit e `WebApplicationFactory`); a interface é conferida à mão no navegador (tema claro, escuro e largura de celular).
 
 ## Fluxos críticos
 
