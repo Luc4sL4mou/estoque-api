@@ -17,12 +17,11 @@ class Lancador
         if (ApiNoAr()) { Process.Start(Url); return 0; }
         try
         {
-            using (var banco = Iniciar("docker", "compose up -d --wait"))
-            {
-                banco.WaitForExit();
-                if (banco.ExitCode != 0)
-                    return Falhar("O banco não subiu. O Docker Desktop está aberto e o arquivo .env existe?");
-            }
+            if (Executar("docker", "compose up -d --wait") != 0)
+                return Falhar("O banco não subiu. O Docker Desktop está aberto e o arquivo .env existe?");
+            if (Executar("dotnet", "tool restore") != 0 ||
+                Executar("dotnet", "ef database update --project src/Estoque.Api") != 0)
+                return Falhar("Não foi possível atualizar o banco. A string de conexão foi configurada (veja o README)?");
             using (var api = Iniciar("dotnet", "run --project src/Estoque.Api --launch-profile http"))
             {
                 while (!api.HasExited && !ApiNoAr()) Thread.Sleep(500);
@@ -35,6 +34,15 @@ class Lancador
         catch (Win32Exception e)
         {
             return Falhar("Não foi possível executar o docker ou o dotnet: " + e.Message);
+        }
+    }
+
+    static int Executar(string programa, string argumentos)
+    {
+        using (var processo = Iniciar(programa, argumentos))
+        {
+            processo.WaitForExit();
+            return processo.ExitCode;
         }
     }
 
