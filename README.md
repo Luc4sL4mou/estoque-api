@@ -13,6 +13,8 @@ API REST de controle de estoque com interface web própria, em **.NET 10**, ASP.
 - **23 testes automatizados**, de integração com um SQL Server de verdade em banco temporário.
 - **Interface sem etapa de build:** HTML, CSS e JavaScript puros, com tema claro e escuro e layout para celular.
 
+Leia também: [o que é uma API, por que ela foi necessária, desafios e aprendizados](docs/APRENDIZADOS.md).
+
 ## Entradas e saídas
 
 ![Entrada de mercadoria e recusa de saída maior que o saldo](docs/img/movimentacao.gif)
