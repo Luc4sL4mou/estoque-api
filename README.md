@@ -1,21 +1,25 @@
 # estoque-api
 
-API REST de controle de estoque: produtos, fornecedores, entradas, saídas e alerta de estoque mínimo.
+API REST de controle de estoque com interface web própria, em **.NET 10**, ASP.NET Core, EF Core e SQL Server.
 
-**Em construção.** Funcionalidades prontas; falta a release.
+![Painel: indicadores, cartões de produto, filtro e busca](docs/img/painel.gif)
 
-![Painel do estoque com indicadores, produtos e gráfico de entradas e saídas](docs/img/painel.png)
+[Vídeo de demonstração (MP4, 73 s)](docs/video/demo.mp4)
 
-A interface fica em http://localhost:5044/ e o Swagger em `/swagger`. É HTML, CSS e JavaScript puros, sem etapa de build, com tema claro e escuro. Com o banco vazio, o botão **Carregar dados de exemplo** preenche a tela.
+## Destaques
 
-- `GET /api/relatorios/estoque-baixo`: produtos abaixo do mínimo, com o fornecedor.
-- `GET /api/relatorios/movimentacoes`: total de entradas e saídas por produto.
-- As listagens aceitam `?pagina=1&tamanho=20` (máximo 100).
-- Em desenvolvimento, o SQL gerado pelo EF Core aparece no console.
+- **Saldo nunca fica negativo.** A saída é um `UPDATE` condicional dentro de uma transação, seguro contra requisições simultâneas, e o banco ainda tem uma restrição `CHECK`.
+- **Erros previsíveis** no formato `ProblemDetails`: 400 (dados inválidos), 404 (não existe) e 409 (conflito).
+- **23 testes automatizados**, de integração com um SQL Server de verdade em banco temporário.
+- **Interface sem etapa de build:** HTML, CSS e JavaScript puros, com tema claro e escuro e layout para celular.
 
-`GET` e `POST` em `/api/produtos/{id}/movimentacoes` consultam o histórico e registram `Entrada` ou `Saida`. Saída maior que o saldo retorna 409, mesmo com várias requisições ao mesmo tempo.
+## Entradas e saídas
 
-## Endpoints
+![Entrada de mercadoria e recusa de saída maior que o saldo](docs/img/movimentacao.gif)
+
+## API documentada no Swagger
+
+![Consulta do relatório de estoque baixo e resposta 409 no Swagger](docs/img/api.gif)
 
 | Método | Rota | Faz |
 |---|---|---|
@@ -24,15 +28,16 @@ A interface fica em http://localhost:5044/ e o Swagger em `/swagger`. É HTML, C
 | POST | `/api/fornecedores`, `/api/produtos` | cria (201) |
 | PUT | `.../{id}` | atualiza (204) |
 | DELETE | `.../{id}` | exclui (204) |
+| GET, POST | `/api/produtos/{id}/movimentacoes` | histórico; registra `Entrada` ou `Saida` |
+| GET | `/api/relatorios/resumo` | totais do painel |
+| GET | `/api/relatorios/estoque-baixo` | produtos abaixo do mínimo, com o fornecedor |
+| GET | `/api/relatorios/movimentacoes` | entradas e saídas por produto |
 
-Erros seguem o formato `ProblemDetails`: 400 (dados inválidos), 404 (não existe) e 409 (valor repetido ou registro em uso). O saldo não é editável pelo cadastro.
-
-## Requisitos
-
-- .NET SDK 10
-- Docker Desktop
+As listagens aceitam `?pagina=1&tamanho=20` (máximo 100). O saldo não é editável pelo cadastro. A API não tem autenticação: rode apenas na sua máquina.
 
 ## Como rodar
+
+Requisitos: .NET SDK 10 e Docker Desktop.
 
 1. Copie `.env.example` para `.env` e defina a senha do banco. O `compose.yaml` aceita a licença do SQL Server Developer.
 2. Grave a string de conexão fora do repositório, com a mesma senha:
@@ -43,7 +48,7 @@ Erros seguem o formato `ProblemDetails`: 400 (dados inválidos), 404 (não exist
 3. Suba o banco: `docker compose up -d --wait`
 4. Crie as tabelas: `dotnet tool restore` e `dotnet ef database update --project src/Estoque.Api`
 5. Inicie a API: `dotnet run --project src/Estoque.Api --launch-profile http`
-6. Abra http://localhost:5044/swagger
+6. Abra http://localhost:5044/ (interface) ou http://localhost:5044/swagger (API). Com o banco vazio, o botão **Carregar dados de exemplo** preenche a tela.
 
 ## Modelo de dados
 
@@ -80,7 +85,5 @@ Com o banco no ar:
 ```
 dotnet test
 ```
-
-## Qualidade
 
 Critérios de aceite e metas em [docs/QUALIDADE.md](docs/QUALIDADE.md).
